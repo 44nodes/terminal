@@ -6,6 +6,7 @@
   <title>44 Nodes - Secure Terminal</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- Header -->
   <div id="header">
@@ -72,5 +73,31 @@
   </script>
 
   <script src="game.js"></script>
+<script>
+  const terminal = document.getElementById('terminal');
+  const inputElement = document.getElementById('input');
+  const inputLine = document.querySelector('.input-line');
+
+  // Helper function to keep the terminal scrolled to the input line
+  function scrollToInput() {
+    inputLine.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Scroll into view when focusing input on mobile
+  inputElement.addEventListener('focus', () => {
+    setTimeout(scrollToInput, 300);
+  });
+
+  // Keep scrolled to bottom when mobile keyboard resizes screen
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      if (document.activeElement === inputElement) {
+        scrollToInput();
+      }
+    });
+  }
+
+  // Call scrollToInput() in your JS whenever new text is printed to #output!
+</script>
 </body>
 </html>

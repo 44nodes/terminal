@@ -87,7 +87,7 @@ body::before {
   box-shadow: 0 0 8px #00ff66;
 }
 
-/* --- Terminal Main Area --- */
+/* --- Terminal Main Container --- */
 #terminal {
   position: absolute;
   top: 48px;
@@ -97,22 +97,18 @@ body::before {
   width: 100%;
   max-width: 760px;
   padding: 12px;
-  display: flex;
-  flex-direction: column;
+  overflow-y: auto; /* The ENTIRE terminal now scrolls together */
+  -webkit-overflow-scrolling: touch;
   background-color: #050805;
 }
 
 /* --- Output Log --- */
 #output {
-  flex: 1;
-  overflow-y: auto;
+  /* Removed flex: 1 so it doesn't push the input to the bottom */
   white-space: pre-wrap;
   word-break: break-word;
   font-size: clamp(0.85rem, 3.2vw, 1rem);
   line-height: 1.4;
-  padding-right: 4px;
-  margin-bottom: 8px;
-  -webkit-overflow-scrolling: touch;
   text-shadow: 0 0 3px rgba(0, 255, 102, 0.4);
 }
 
@@ -142,9 +138,10 @@ body::before {
   gap: 6px;
   background: rgba(0, 255, 102, 0.05);
   border: 1px solid rgba(0, 255, 102, 0.3);
-  padding: 8px;
+  padding: 6px 8px;
   border-radius: 4px;
-  flex-shrink: 0;
+  margin-top: 8px; /* Adds a clean gap below the last line of text */
+  margin-bottom: 24px; /* Gives room at the bottom when scrolling down */
 }
 
 .input-line span {

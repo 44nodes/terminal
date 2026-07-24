@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
           print("- Maintain terminal secrecy");
           print("- Send proof of mission completion to HQ");
           print("- Best of luck agent");
-          print("Session terminated.");
+          print("Session terminated. This terminal will self destruct... close tab now.");
 
           killSession();
         } else if (value === "decline") {
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
           print("Wait 7 minutes before requesting another challenge.");
           print("No cheating.... remember Someone is always watching");
           print("Try again soon agent");
-          print("Session terminated.");
+          print("Session terminated. This terminal will self destruct... close tab now.");
 
           killSession();
         } else {
@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <a href="rules.html">Rules</a>
         </div>
         <div style="color:#00ff66;font-family:monospace;padding:20px;text-align:center;max-width:700px;margin:80px auto 0 auto;line-height:1.6;text-shadow: 0 0 4px rgba(0,255,102,0.5);">
-          [ACCESS LOCKED]<br><br>You must scan a valid Node to get a new challenge.<br><br>Session reload detected.
+          [ACCESS LOCKED]<br><br>You must scan a valid Node to get a new challenge.<br><br>Session reload detected. Please close tab and try again.
         </div>
       `;
       return;
